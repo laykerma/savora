@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAVORA | Vị Việt chuẩn gốc - Tiện lợi trong 15 phút</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#11457E',
+              primary: '#D7141A',
+              gold: '#FFFFFF',
+              cream: '#F8FAFC'
+            }
+          },
+          fontFamily: {
+            serif: ['Montserrat', 'sans-serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-brand-cream text-stone-800 font-sans antialiased">
+
+  <!-- 1. HEADER -->
+  <header class="fixed w-full top-0 z-50 bg-brand-dark/95 backdrop-blur border-b border-brand-gold/20 text-brand-cream">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-serif text-2xl font-bold tracking-wider text-brand-gold">SAVORA</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#san-pham" class="hover:text-brand-gold transition">Sản phẩm</a>
+        <a href="#cach-nau" class="hover:text-brand-gold transition">Cách nấu 15 phút</a>
+        <a href="#ve-chung-toi" class="hover:text-brand-gold transition">Câu chuyện</a>
+      </nav>
+      <a href="#lien-he" class="px-4 py-2 text-sm font-semibold bg-brand-gold text-brand-dark rounded hover:bg-yellow-500 transition">
+        Liên hệ B2B
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section class="pt-32 pb-20 md:pt-40 md:pb-28 bg-brand-dark text-brand-cream relative overflow-hidden">
+    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="max-w-6xl mx-auto px-6 relative z-10 text-center">
+      <p class="text-brand-gold uppercase tracking-[0.2em] text-xs md:text-sm font-semibold mb-4">
+        A Taste of Heritage, Made for Today
+      </p>
+      <h1 class="font-serif text-4xl md:text-6xl font-bold leading-tight mb-6">
+        Vị Việt chuẩn gốc<br/>
+        <span class="text-brand-gold italic">Tiện lợi trong 15 phút</span>
+      </h1>
+      <p class="max-w-2xl mx-auto text-stone-300 text-base md:text-lg mb-8">
+        Viên gia vị truyền thống SAVORA giúp bạn tái hiện trọn vẹn hương vị quê nhà ngay trong căn bếp hiện đại — chuẩn vị, dễ nấu, giá trung cấp.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#san-pham" class="px-7 py-3 bg-brand-gold text-brand-dark font-semibold rounded shadow hover:bg-yellow-500 transition">
+          Khám phá 3 hương vị
+        </a>
+        <a href="#ve-chung-toi" class="px-7 py-3 border border-brand-gold/50 text-brand-gold font-semibold rounded hover:bg-brand-gold/10 transition">
+          Tìm hiểu thương hiệu
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PRODUCT SHOWCASE (3 SKU) -->
+  <section id="san-pham" class="py-20 max-w-6xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark mb-3">Dòng Sản Phẩm Chủ Lực</h2>
+      <p class="text-stone-600 max-w-xl mx-auto">Đóng gói hộp 126g (6 viên x 21g) — Chuẩn nhãn mác xuất khẩu thị trường châu Âu.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- SKU 1: Phở Bò -->
+      <div class="bg-white rounded-xl overflow-hidden shadow-md border border-stone-200 flex flex-col">
+        <div class="h-56 bg-brand-dark flex items-center justify-center p-2">
+          <img src="4.png" alt="Phở Bò Bujón" class="h-full w-full object-contain rounded" />
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-1">SKU 01 • 126g (6 viên)</span>
+          <h3 class="font-serif text-2xl font-bold text-brand-dark mb-2">Phở Bò Bujón</h3>
+          <p class="text-stone-600 text-sm mb-6 flex-1">“Phở chuẩn vị Việt, sẵn sàng trong 15 phút.”</p>
+          <button onclick="openModal('pho-bo')" class="w-full py-2.5 border border-brand-dark text-brand-dark font-medium text-sm rounded hover:bg-brand-dark hover:text-brand-cream transition">
+            Xem thành phần & Dinh dưỡng
+          </button>
+        </div>
+      </div>
+
+      <!-- SKU 2: Bún Bò Huế -->
+      <div class="bg-white rounded-xl overflow-hidden shadow-md border border-stone-200 flex flex-col">
+        <div class="h-56 bg-brand-primary flex items-center justify-center p-2">
+          <img src="5.png" alt="Bún Bò Huế Bujón" class="h-full w-full object-contain rounded" />
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-1">SKU 02 • 126g (6 viên)</span>
+          <h3 class="font-serif text-2xl font-bold text-brand-dark mb-2">Bún Bò Huế Bujón</h3>
+          <p class="text-stone-600 text-sm mb-6 flex-1">“Vị cay sả đậm đà của Huế tại bếp nhà bạn.”</p>
+          <button onclick="openModal('bun-bo')" class="w-full py-2.5 border border-brand-dark text-brand-dark font-medium text-sm rounded hover:bg-brand-dark hover:text-brand-cream transition">
+            Xem thành phần & Dinh dưỡng
+          </button>
+        </div>
+      </div>
+
+      <!-- SKU 3: Hủ Tiếu Chay -->
+      <div class="bg-white rounded-xl overflow-hidden shadow-md border border-stone-200 flex flex-col">
+        <div class="h-56 bg-brand-dark flex items-center justify-center p-2">
+          <img src="6.png" alt="Hủ Tiếu Chay Bujón" class="h-full w-full object-contain rounded" />
+        </div>
+        <div class="p-6 flex-1 flex flex-col">
+          <span class="text-xs font-semibold uppercase tracking-wider text-brand-primary mb-1">SKU 03 • 126g (6 viên)</span>
+          <h3 class="font-serif text-2xl font-bold text-brand-dark mb-2">Hủ Tiếu Chay Bujón</h3>
+          <p class="text-stone-600 text-sm mb-6 flex-1">“Hủ tiếu chay nhẹ nhàng, vị Việt thuần thực vật.”</p>
+          <button onclick="openModal('hu-tieu')" class="w-full py-2.5 border border-brand-dark text-brand-dark font-medium text-sm rounded hover:bg-brand-dark hover:text-brand-cream transition">
+            Xem thành phần & Dinh dưỡng
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. HOW IT WORKS (15 PHÚT) -->
+  <section id="cach-nau" class="py-16 bg-white border-y border-stone-200">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="font-serif text-3xl font-bold text-brand-dark">Chuẩn vị chỉ với 3 bước</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div>
+          <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-brand-dark text-brand-gold font-serif text-xl font-bold flex items-center justify-center">1</div>
+          <h4 class="font-semibold text-lg mb-2">Đun sôi nước</h4>
+          <p class="text-stone-600 text-sm">Chuẩn bị lượng nước dùng vừa đủ cho khẩu phần gia đình.</p>
+        </div>
+        <div>
+          <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-brand-dark text-brand-gold font-serif text-xl font-bold flex items-center justify-center">2</div>
+          <h4 class="font-semibold text-lg mb-2">Thả viên gia vị</h4>
+          <p class="text-stone-600 text-sm">Hòa tan viên cốt SAVORA cùng hương thơm quế, hồi, sả, ớt.</p>
+        </div>
+        <div>
+          <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-brand-dark text-brand-gold font-serif text-xl font-bold flex items-center justify-center">3</div>
+          <h4 class="font-semibold text-lg mb-2">Thưởng thức ngay</h4>
+          <p class="text-stone-600 text-sm">Thêm bánh phở/bún và topping yêu thích, hoàn tất trong 15 phút.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BRAND STORY & VALUES -->
+  <section id="ve-chung-toi" class="py-20 max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="text-brand-primary text-xs font-bold uppercase tracking-widest">Thành lập 08/2015 tại Hà Nội</span>
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark mt-2 mb-4">Hương vị di sản,<br/>dành cho cuộc sống hôm nay</h2>
+        <p class="text-stone-600 mb-4 leading-relaxed">
+          <strong>SAVORA</strong> (<em>Spices of Asian Variety, Original Recipes & Aroma</em>) ra đời từ tâm huyết nâng tầm nông sản bản địa Việt Nam như hoa hồi, quế, thảo quả, hồ tiêu và ớt.
+        </p>
+        <p class="text-stone-600 leading-relaxed">
+          Định hướng mô hình thương hiệu riêng (OBM) phân khúc trung cấp, đến năm 2030 SAVORA đặt mục tiêu hiện diện tại hệ thống siêu thị lớn ở ít nhất <strong>10 quốc gia</strong>.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="p-6 bg-white rounded-lg border border-stone-200 shadow-sm">
+          <h4 class="font-serif text-xl font-bold text-brand-dark mb-1">Di sản</h4>
+          <p class="text-xs text-stone-600">Gìn giữ công thức ẩm thực truyền thống Việt.</p>
+        </div>
+        <div class="p-6 bg-white rounded-lg border border-stone-200 shadow-sm">
+          <h4 class="font-serif text-xl font-bold text-brand-dark mb-1">Tự nhiên</h4>
+          <p class="text-xs text-stone-600">Liên kết vùng nguyên liệu bản địa bền vững.</p>
+        </div>
+        <div class="p-6 bg-white rounded-lg border border-stone-200 shadow-sm">
+          <h4 class="font-serif text-xl font-bold text-brand-dark mb-1">Tiện ích</h4>
+          <p class="text-xs text-stone-600">Giải pháp nêm nếm nhanh gọn trong 15 phút.</p>
+        </div>
+        <div class="p-6 bg-white rounded-lg border border-stone-200 shadow-sm">
+          <h4 class="font-serif text-xl font-bold text-brand-dark mb-1">Chuẩn mực</h4>
+          <p class="text-xs text-stone-600">Kiểm soát QA/QC đáp ứng tiêu chuẩn quốc tế.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER & CONTACT -->
+  <footer id="lien-he" class="bg-brand-dark text-stone-300 py-14 border-t-4 border-brand-gold">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between gap-8">
+      <div>
+        <div class="font-serif text-2xl font-bold text-brand-gold mb-2">SAVORA</div>
+        <p class="text-sm text-stone-400 max-w-sm">
+          Công ty Cổ phần Gia vị Tinh hoa Việt Nam (Savor Heritage Seasonings JSC)<br/>
+          Trụ sở: Hà Nội, Việt Nam.
+        </p>
+      </div>
+      <div class="text-sm">
+        <h4 class="text-brand-cream font-semibold mb-2">Hợp tác phân phối & Xuất khẩu</h4>
+        <p class="text-stone-400">Email: contact@savora-heritage.vn</p>
+        <p class="text-stone-400">Hotline: (+84) 24 xxxx xxxx</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL XEM MẶT SAU / DINH DƯỠNG -->
+  <div id="infoModal" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-brand-cream rounded-xl max-w-lg w-full p-6 relative shadow-2xl">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-stone-500 hover:text-brand-dark text-xl font-bold">&times;</button>
+      <h3 id="modalTitle" class="font-serif text-2xl font-bold text-brand-dark mb-2"></h3>
+      <p id="modalEnergy" class="text-sm font-semibold text-brand-primary mb-3"></p>
+      <div class="relative rounded overflow-hidden border border-stone-300 mb-4 bg-white">
+        <img id="modalImg" src="" alt="Bảng dinh dưỡng" class="w-full h-auto object-contain"/>
+        <button onclick="changeModalSlide(-1)" aria-label="Ảnh trước" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-brand-dark/80 text-white hover:bg-brand-primary flex items-center justify-center text-lg font-bold shadow transition">&lsaquo;</button>
+        <button onclick="changeModalSlide(1)" aria-label="Ảnh tiếp theo" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-brand-dark/80 text-white hover:bg-brand-primary flex items-center justify-center text-lg font-bold shadow transition">&rsaquo;</button>
+        <span id="modalPageBadge" class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-0.5 rounded"></span>
+      </div>
+      <p id="modalAllergen" class="text-xs text-stone-600"></p>
+    </div>
+  </div>
+
+  <script>
+    const SKU_DATA = {
+      'pho-bo': {
+        title: 'Phở Bò Bujón (126g)',
+        energy: 'Năng lượng: 241 kcal / 100g',
+        imgs: ['4.png', '1.png'],
+        allergen: 'Lưu ý dị ứng: Chứa lúa mì (pšenice).'
+      },
+      'bun-bo': {
+        title: 'Bún Bò Huế Bujón (126g)',
+        energy: 'Năng lượng: 229 kcal / 100g',
+        imgs: ['5.png', '2.png'],
+        allergen: 'Lưu ý dị ứng: Chứa lúa mì (pšenice), cần tây (celer).'
+      },
+      'hu-tieu': {
+        title: 'Vegetariánský Hủ Tiếu Bujón (126g)',
+        energy: 'Năng lượng: 152 kcal / 100g',
+        imgs: ['6.png', '3.png'],
+        allergen: 'Lưu ý dị ứng: Chứa lúa mì (pšenice), đậu nành (sója).'
+      }
+    };
+
+    let currentSkuId = null;
+    let currentSlideIdx = 0;
+
+    function renderModalSlide() {
+      const item = SKU_DATA[currentSkuId];
+      const img = document.getElementById('modalImg');
+      img.src = item.imgs[currentSlideIdx];
+      document.getElementById('modalPageBadge').textContent = `${currentSlideIdx + 1} / ${item.imgs.length}`;
+    }
+
+    function changeModalSlide(step) {
+      if (!currentSkuId) return;
+      const total = SKU_DATA[currentSkuId].imgs.length;
+      currentSlideIdx = (currentSlideIdx + step + total) % total;
+      renderModalSlide();
+    }
+
+    function openModal(skuId) {
+      currentSkuId = skuId;
+      currentSlideIdx = 0;
+      const item = SKU_DATA[skuId];
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalEnergy').textContent = item.energy;
+      renderModalSlide();
+      document.getElementById('modalAllergen').textContent = item.allergen;
+      document.getElementById('infoModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('infoModal').classList.add('hidden');
+    }
+
+    document.getElementById('infoModal').addEventListener('click', (e) => {
+      if (e.target.id === 'infoModal') closeModal();
+    });
+  </script>
+</body>
+</html>
