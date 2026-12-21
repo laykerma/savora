@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SAVORA | Authentic Vietnamese Taste - Ready in 15 Minutes</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
@@ -40,8 +41,17 @@
       transform: rotateY(-14deg) rotateX(6deg);
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .box-scene:hover .box-3d {
+    .box-scene:hover .box-3d,
+    .box-scene.is-flipped .box-3d {
       transform: rotateY(166deg) rotateX(4deg);
+    }
+    .tilt-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      will-change: transform;
+    }
+    .tilt-3d:hover {
+      box-shadow: 0 20px 36px -12px rgba(17, 69, 126, 0.22);
     }
     .box-face {
       position: absolute;
@@ -85,9 +95,22 @@
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes badgeShimmer {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      45%, 100% { transform: translateX(260%) skewX(-20deg); }
+    }
     .animate-float-slow { animation: floatSlow 7s ease-in-out infinite; }
     .animate-float-delay { animation: floatSlow 9s ease-in-out 2s infinite; }
     .animate-fade-up { animation: fadeUp 0.8s ease-out forwards; }
+    .badge-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+      animation: badgeShimmer 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body class="bg-brand-cream text-stone-800 font-sans antialiased">
@@ -97,10 +120,10 @@
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="#" class="font-serif text-2xl font-bold tracking-wider text-brand-gold">SAVORA</a>
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#hanh-trinh" data-i18n="nav_journey" class="hover:text-brand-gold transition">Journey</a>
         <a href="#san-pham" data-i18n="nav_products" class="hover:text-brand-gold transition">Products</a>
         <a href="#cach-nau" data-i18n="nav_how" class="hover:text-brand-gold transition">15-Min Cooking</a>
         <a href="#ve-chung-toi" data-i18n="nav_story" class="hover:text-brand-gold transition">Our Story</a>
-        <a href="#hanh-trinh" data-i18n="nav_journey" class="hover:text-brand-gold transition">Journey</a>
       </nav>
       <div class="flex items-center gap-3">
         <div class="flex items-center bg-white/10 rounded p-0.5 text-xs font-semibold">
@@ -115,7 +138,9 @@
   </header>
 
   <!-- 2. HERO SECTION -->
-  <section class="pt-32 pb-24 md:pt-40 md:pb-32 bg-gradient-to-br from-[#0B2E56] via-brand-dark to-[#1E3A8A] text-brand-cream relative overflow-hidden">
+  <section id="hero-section" class="pt-32 pb-24 md:pt-40 md:pb-32 bg-gradient-to-br from-[#0B2E56] via-brand-dark to-[#1E3A8A] text-brand-cream relative overflow-hidden">
+    <!-- Three.js 3D Spice & Particle Canvas -->
+    <canvas id="hero-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-85"></canvas>
     <!-- Background effect: dot grid + glowing orbs (Czech Republic Blue - Red) -->
     <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:22px_22px]"></div>
     <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand-primary/35 rounded-full blur-3xl animate-float-slow pointer-events-none"></div>
@@ -125,8 +150,8 @@
     <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-dark via-white to-brand-primary"></div>
 
     <div class="max-w-6xl mx-auto px-6 relative z-10 text-center animate-fade-up">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs md:text-sm font-semibold tracking-wider uppercase mb-6 shadow-lg">
-        <span class="w-2 h-2 rounded-full bg-brand-primary animate-ping"></span>
+      <div class="badge-shimmer relative overflow-hidden inline-flex items-center gap-2.5 px-5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/25 text-xs md:text-sm font-semibold tracking-wider uppercase mb-6 shadow-lg">
+        <span class="w-2 h-2 rounded-full bg-brand-primary ring-2 ring-white/40 shadow-[0_0_8px_rgba(215,20,26,0.9)]"></span>
         <span>A Taste of Heritage, Made for Today</span>
       </div>
       <h1 class="font-serif text-4xl md:text-6xl font-extrabold leading-tight mb-6 drop-shadow-md">
@@ -147,6 +172,53 @@
     </div>
   </section>
 
+  <!-- 2.5 DEVELOPMENT JOURNEY / MILESTONES -->
+  <section id="hanh-trinh" class="py-20 bg-white border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-10">
+        <span data-i18n="journey_badge" class="text-brand-primary text-xs font-bold uppercase tracking-widest">Development Roadmap</span>
+        <h2 data-i18n="journey_title" class="font-serif text-3xl md:text-4xl font-bold text-brand-dark mt-2 mb-3">Our Growth Milestones</h2>
+        <p data-i18n="journey_sub" class="text-stone-600 max-w-xl mx-auto text-sm">From traditional Hanoi spice workshops to European retail shelves.</p>
+      </div>
+
+      <!-- Language-matched Development History Infographic (EN or CS) -->
+      <div class="mb-12">
+        <div onclick="openLightbox()" class="group relative rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-brand-dark cursor-zoom-in">
+          <img id="journeyInfographic" src="1797787127592_1966231712310810151_1966231712310810151_01166faf0651ace23b34cfef58d061f0.jpg" alt="SAVORA Development History (2015–2030)" class="w-full h-auto object-cover transition duration-500 group-hover:scale-[1.01]"/>
+          <span data-i18n="journey_zoom" class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/70 text-white text-xs font-medium backdrop-blur-sm">Click image to zoom</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-6 relative">
+        <div class="hidden md:block absolute top-7 left-10 right-10 h-0.5 bg-stone-200 pointer-events-none"></div>
+
+        <div class="tilt-3d relative bg-brand-cream rounded-xl p-6 border border-stone-200 shadow-sm">
+          <div class="w-14 h-14 mb-4 rounded-full bg-brand-dark text-white font-bold text-sm flex items-center justify-center shadow relative z-10">2015</div>
+          <h4 data-i18n="m1_t" class="font-bold text-brand-dark text-lg mb-2">Company Foundation</h4>
+          <p data-i18n="m1_d" class="text-xs text-stone-600 leading-relaxed">SAVORA was officially established in August 2015 in Hanoi, followed by dedicated R&amp;D on standardized traditional spice formulas.</p>
+        </div>
+
+        <div class="tilt-3d relative bg-brand-cream rounded-xl p-6 border border-stone-200 shadow-sm">
+          <div class="w-16 h-14 mb-4 rounded-full bg-brand-dark text-white font-bold text-xs flex items-center justify-center shadow relative z-10">2019–21</div>
+          <h4 data-i18n="m2_t" class="font-bold text-brand-dark text-lg mb-2">Hanoi Spice Plant</h4>
+          <p data-i18n="m2_d" class="text-xs text-stone-600 leading-relaxed">Invested in building a modern, high-capacity manufacturing plant in Hanoi (2019) and launched full operations with strict QA/QC (2021).</p>
+        </div>
+
+        <div class="tilt-3d relative bg-brand-cream rounded-xl p-6 border border-stone-200 shadow-sm">
+          <div class="w-16 h-14 mb-4 rounded-full bg-brand-primary text-white font-bold text-xs flex items-center justify-center shadow relative z-10">2023–26</div>
+          <h4 data-i18n="m3_t" class="font-bold text-brand-dark text-lg mb-2">Expansion &amp; Export</h4>
+          <p data-i18n="m3_d" class="text-xs text-stone-600 leading-relaxed">Expanded product ranges (2023), nationwide retail &amp; e-commerce distribution (2024), and international EU export promotion (2026).</p>
+        </div>
+
+        <div class="tilt-3d relative bg-brand-dark text-brand-cream rounded-xl p-6 border border-brand-dark shadow-md">
+          <div class="w-14 h-14 mb-4 rounded-full bg-white text-brand-dark font-bold text-sm flex items-center justify-center shadow relative z-10">2030</div>
+          <h4 data-i18n="m4_t" class="font-bold text-white text-lg mb-2">Global Reach</h4>
+          <p data-i18n="m4_d" class="text-xs text-stone-200 leading-relaxed">Become a leading authentic Asian spice brand present in major supermarkets across at least 10 countries.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 3. PRODUCT SHOWCASE (3 SKU) -->
   <section id="san-pham" class="py-20 max-w-6xl mx-auto px-6">
     <div class="text-center mb-14">
@@ -156,8 +228,8 @@
 
     <div class="grid md:grid-cols-3 gap-8">
       <!-- SKU 1: Phở Bò -->
-      <div class="bg-white rounded-xl overflow-hidden shadow-md border border-stone-200 flex flex-col">
-        <div class="h-56 bg-brand-dark flex items-center justify-center p-4 box-scene">
+      <div class="tilt-3d bg-white rounded-xl overflow-hidden shadow-md border border-stone-200 flex flex-col">
+        <div onclick="this.classList.toggle('is-flipped')" class="h-56 bg-brand-dark flex items-center justify-center p-4 box-scene cursor-pointer">
           <div class="box-3d">
             <div class="box-face box-front"><img src="4.png" alt="Phở Bò Bujón - Front" class="w-full h-full object-cover"/></div>
             <div class="box-face box-back"><img src="1.png" alt="Phở Bò Bujón - Back" class="w-full h-full object-cover"/></div>
@@ -176,8 +248,8 @@
       </div>
 
       <!-- SKU 2: Bún Bò Huế -->
-      <div class="bg-white rounded-xl overflow-hidden shadow-md border border-stone-200 flex flex-col">
-        <div class="h-56 bg-brand-primary flex items-center justify-center p-4 box-scene">
+      <div class="tilt-3d bg-white rounded-xl overflow-hidden shadow-md border border-stone-200 flex flex-col">
+        <div onclick="this.classList.toggle('is-flipped')" class="h-56 bg-brand-primary flex items-center justify-center p-4 box-scene cursor-pointer">
           <div class="box-3d">
             <div class="box-face box-front"><img src="5.png" alt="Bún Bò Huế Bujón - Front" class="w-full h-full object-cover"/></div>
             <div class="box-face box-back"><img src="2.png" alt="Bún Bò Huế Bujón - Back" class="w-full h-full object-cover"/></div>
@@ -196,8 +268,8 @@
       </div>
 
       <!-- SKU 3: Hủ Tiếu Chay -->
-      <div class="bg-white rounded-xl overflow-hidden shadow-md border border-stone-200 flex flex-col">
-        <div class="h-56 bg-brand-dark flex items-center justify-center p-4 box-scene">
+      <div class="tilt-3d bg-white rounded-xl overflow-hidden shadow-md border border-stone-200 flex flex-col">
+        <div onclick="this.classList.toggle('is-flipped')" class="h-56 bg-brand-dark flex items-center justify-center p-4 box-scene cursor-pointer">
           <div class="box-3d">
             <div class="box-face box-front"><img src="6.png" alt="Hủ Tiếu Chay Bujón - Front" class="w-full h-full object-cover"/></div>
             <div class="box-face box-back"><img src="3.png" alt="Hủ Tiếu Chay Bujón - Back" class="w-full h-full object-cover"/></div>
@@ -257,74 +329,21 @@
         </p>
       </div>
       <div class="grid grid-cols-2 gap-4">
-        <div class="p-6 bg-white rounded-lg border border-stone-200 shadow-sm">
+        <div class="tilt-3d p-6 bg-white rounded-lg border border-stone-200 shadow-sm">
           <h4 data-i18n="val1_t" class="font-serif text-xl font-bold text-brand-dark mb-1">Heritage</h4>
           <p data-i18n="val1_d" class="text-xs text-stone-600">Preserving traditional Vietnamese culinary recipes.</p>
         </div>
-        <div class="p-6 bg-white rounded-lg border border-stone-200 shadow-sm">
+        <div class="tilt-3d p-6 bg-white rounded-lg border border-stone-200 shadow-sm">
           <h4 data-i18n="val2_t" class="font-serif text-xl font-bold text-brand-dark mb-1">Natural</h4>
           <p data-i18n="val2_d" class="text-xs text-stone-600">Sustainable sourcing from local Vietnamese farms.</p>
         </div>
-        <div class="p-6 bg-white rounded-lg border border-stone-200 shadow-sm">
+        <div class="tilt-3d p-6 bg-white rounded-lg border border-stone-200 shadow-sm">
           <h4 data-i18n="val3_t" class="font-serif text-xl font-bold text-brand-dark mb-1">Convenient</h4>
           <p data-i18n="val3_d" class="text-xs text-stone-600">Quick seasoning solution ready in 15 minutes.</p>
         </div>
-        <div class="p-6 bg-white rounded-lg border border-stone-200 shadow-sm">
+        <div class="tilt-3d p-6 bg-white rounded-lg border border-stone-200 shadow-sm">
           <h4 data-i18n="val4_t" class="font-serif text-xl font-bold text-brand-dark mb-1">Standard</h4>
           <p data-i18n="val4_d" class="text-xs text-stone-600">Strict QA/QC meeting international export standards.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5.5 DEVELOPMENT JOURNEY / MILESTONES -->
-  <section id="hanh-trinh" class="py-20 bg-white border-t border-stone-200">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-10">
-        <span data-i18n="journey_badge" class="text-brand-primary text-xs font-bold uppercase tracking-widest">Development Roadmap</span>
-        <h2 data-i18n="journey_title" class="font-serif text-3xl md:text-4xl font-bold text-brand-dark mt-2 mb-3">Our Growth Milestones</h2>
-        <p data-i18n="journey_sub" class="text-stone-600 max-w-xl mx-auto text-sm">From traditional Hanoi spice workshops to European retail shelves.</p>
-      </div>
-
-      <!-- Bilingual Development History Infographics (EN & CS) -->
-      <div class="grid md:grid-cols-2 gap-6 mb-12">
-        <div onclick="openLightbox('en')" class="group relative rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-brand-dark cursor-zoom-in">
-          <img src="1797787127592_1966231712310810151_1966231712310810151_01166faf0651ace23b34cfef58d061f0.jpg" alt="SAVORA Development History (2015–2030) - English" class="w-full h-auto object-cover transition duration-500 group-hover:scale-[1.01]"/>
-          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-dark/85 text-white text-xs font-semibold border border-white/20">EN</span>
-          <span data-i18n="journey_zoom" class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/70 text-white text-xs font-medium backdrop-blur-sm">Click image to zoom</span>
-        </div>
-        <div onclick="openLightbox('cs')" class="group relative rounded-2xl overflow-hidden shadow-xl border border-stone-200 bg-brand-dark cursor-zoom-in">
-          <img src="1797787127615_1966231712310810151_1966231712310810151_9f5b3737f7cda9ff8937e8be0706be8d.jpg" alt="SAVORA Historie vývoje (2015–2030) - Čeština" class="w-full h-auto object-cover transition duration-500 group-hover:scale-[1.01]"/>
-          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-primary/90 text-white text-xs font-semibold border border-white/20">CS</span>
-          <span data-i18n="journey_zoom" class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/70 text-white text-xs font-medium backdrop-blur-sm">Click image to zoom</span>
-        </div>
-      </div>
-
-      <div class="grid md:grid-cols-4 gap-6 relative">
-        <div class="hidden md:block absolute top-7 left-10 right-10 h-0.5 bg-stone-200 pointer-events-none"></div>
-
-        <div class="relative bg-brand-cream rounded-xl p-6 border border-stone-200 shadow-sm">
-          <div class="w-14 h-14 mb-4 rounded-full bg-brand-dark text-white font-bold text-sm flex items-center justify-center shadow relative z-10">2015</div>
-          <h4 data-i18n="m1_t" class="font-bold text-brand-dark text-lg mb-2">Company Foundation</h4>
-          <p data-i18n="m1_d" class="text-xs text-stone-600 leading-relaxed">SAVORA was officially established in August 2015 in Hanoi, followed by dedicated R&amp;D on standardized traditional spice formulas.</p>
-        </div>
-
-        <div class="relative bg-brand-cream rounded-xl p-6 border border-stone-200 shadow-sm">
-          <div class="w-16 h-14 mb-4 rounded-full bg-brand-dark text-white font-bold text-xs flex items-center justify-center shadow relative z-10">2019–21</div>
-          <h4 data-i18n="m2_t" class="font-bold text-brand-dark text-lg mb-2">Hanoi Spice Plant</h4>
-          <p data-i18n="m2_d" class="text-xs text-stone-600 leading-relaxed">Invested in building a modern, high-capacity manufacturing plant in Hanoi (2019) and launched full operations with strict QA/QC (2021).</p>
-        </div>
-
-        <div class="relative bg-brand-cream rounded-xl p-6 border border-stone-200 shadow-sm">
-          <div class="w-16 h-14 mb-4 rounded-full bg-brand-primary text-white font-bold text-xs flex items-center justify-center shadow relative z-10">2023–26</div>
-          <h4 data-i18n="m3_t" class="font-bold text-brand-dark text-lg mb-2">Expansion &amp; Export</h4>
-          <p data-i18n="m3_d" class="text-xs text-stone-600 leading-relaxed">Expanded product ranges (2023), nationwide retail &amp; e-commerce distribution (2024), and international EU export promotion (2026).</p>
-        </div>
-
-        <div class="relative bg-brand-dark text-brand-cream rounded-xl p-6 border border-brand-dark shadow-md">
-          <div class="w-14 h-14 mb-4 rounded-full bg-white text-brand-dark font-bold text-sm flex items-center justify-center shadow relative z-10">2030</div>
-          <h4 data-i18n="m4_t" class="font-bold text-white text-lg mb-2">Global Reach</h4>
-          <p data-i18n="m4_d" class="text-xs text-stone-200 leading-relaxed">Become a leading authentic Asian spice brand present in major supermarkets across at least 10 countries.</p>
         </div>
       </div>
     </div>
@@ -648,6 +667,16 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.innerHTML = dict[key];
       });
+      const jImg = document.getElementById('journeyInfographic');
+      if (jImg) {
+        jImg.src = JOURNEY_IMGS[lang].src;
+        jImg.alt = JOURNEY_IMGS[lang].alt;
+      }
+      const lbImg = document.getElementById('lightboxImg');
+      if (lbImg && !document.getElementById('imageLightbox').classList.contains('hidden')) {
+        lbImg.src = JOURNEY_IMGS[lang].src;
+        lbImg.alt = JOURNEY_IMGS[lang].alt;
+      }
       renderModalText();
       ['en', 'cs'].forEach(l => {
         const btn = document.getElementById('lang-' + l);
@@ -658,6 +687,143 @@
         }
       });
     }
+
+    // --- 3D EFFECTS: THREE.JS HERO SCENE + INTERACTIVE CARD TILT ---
+    function initHero3D() {
+      if (typeof THREE === 'undefined') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const canvas = document.getElementById('hero-3d-canvas');
+      const hero = document.getElementById('hero-section');
+      if (!canvas || !hero) return;
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+      } catch (e) {
+        return;
+      }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, hero.clientWidth / hero.clientHeight, 0.1, 100);
+      camera.position.z = 12;
+
+      const resize = () => {
+        const w = hero.clientWidth;
+        const h = hero.clientHeight;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Floating 3D spice-cube & star-anise crystal wireframes
+      const shapesGroup = new THREE.Group();
+      scene.add(shapesGroup);
+
+      const geometries = [
+        new THREE.BoxGeometry(1.15, 1.15, 1.15),
+        new THREE.OctahedronGeometry(0.9, 0),
+        new THREE.IcosahedronGeometry(0.85, 0)
+      ];
+      const palette = [0xffffff, 0x38bdf8, 0xfbbf24, 0xd7141a];
+      const items = [];
+
+      for (let i = 0; i < 14; i++) {
+        const geo = geometries[i % geometries.length];
+        const mat = new THREE.MeshBasicMaterial({
+          color: palette[i % palette.length],
+          wireframe: true,
+          transparent: true,
+          opacity: i % 3 === 0 ? 0.24 : 0.16
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        const side = i % 2 === 0 ? 1 : -1;
+        mesh.position.set(
+          side * (3.2 + Math.random() * 6.5),
+          (Math.random() - 0.5) * 6.5,
+          (Math.random() - 0.5) * 5 - 1
+        );
+        const scale = 0.55 + Math.random() * 0.75;
+        mesh.scale.setScalar(scale);
+        shapesGroup.add(mesh);
+        items.push({
+          mesh,
+          baseY: mesh.position.y,
+          rx: (Math.random() * 0.4 + 0.15) * (Math.random() < 0.5 ? 1 : -1),
+          ry: (Math.random() * 0.5 + 0.2) * (Math.random() < 0.5 ? 1 : -1),
+          phase: Math.random() * Math.PI * 2,
+          amp: 0.25 + Math.random() * 0.35
+        });
+      }
+
+      // Drifting 3D spice-aroma particles
+      const count = 160;
+      const pos = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 24;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 12;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 10 - 2;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const pMat = new THREE.PointsMaterial({ color: 0xe0f2fe, size: 0.075, transparent: true, opacity: 0.55 });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      let targetX = 0, targetY = 0;
+      hero.addEventListener('pointermove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 1.4;
+        targetY = -((e.clientY - rect.top) / rect.height - 0.5) * 1.0;
+      });
+
+      let isVisible = true;
+      const observer = new IntersectionObserver((entries) => {
+        isVisible = entries[0].isIntersecting;
+      }, { threshold: 0.05 });
+      observer.observe(hero);
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isVisible) return;
+        const t = clock.getElapsedTime();
+        items.forEach((it) => {
+          it.mesh.rotation.x += 0.005 * it.rx;
+          it.mesh.rotation.y += 0.006 * it.ry;
+          it.mesh.position.y = it.baseY + Math.sin(t * 0.9 + it.phase) * it.amp;
+        });
+        particles.rotation.y = t * 0.03;
+        shapesGroup.rotation.y += (targetX * 0.18 - shapesGroup.rotation.y) * 0.04;
+        shapesGroup.rotation.x += (targetY * 0.14 - shapesGroup.rotation.x) * 0.04;
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    function initTilt3D() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+      document.querySelectorAll('.tilt-3d').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-3px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initHero3D();
+      initTilt3D();
+    });
   </script>
 
   <!-- LIGHTBOX FOR DEVELOPMENT HISTORY INFOGRAPHIC -->
